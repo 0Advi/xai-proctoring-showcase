@@ -1,0 +1,7 @@
+base_model: yolo11s.pt
+dataset_yaml: services/ml-training/data/forbidden_objects.yaml
+img_size: 640
+epochs: 60
+batch: 16
+device: cpu
+output_dir: services/ml-training/models/forbidden-objects

@@ -1,0 +1,27 @@
+version: "3.9"
+services:
+  mock-api:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "npm install --no-audit --no-fund && npm --workspace services/mock-api run dev"
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - CORS_ORIGIN=http://localhost:3000
+
+  web:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - API_BASE_URL=http://mock-api:4000
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+    command: sh -c "npm install --no-audit --no-fund && npm --workspace apps/web run dev"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mock-api

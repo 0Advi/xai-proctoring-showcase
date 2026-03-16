@@ -1,0 +1,29 @@
+{
+  "name": "xai-proctoring-showcase",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace services/mock-api run dev",
+    "build": "npm run build:web && npm run build:api",
+    "build:web": "npm --workspace apps/web run build",
+    "build:api": "npm --workspace services/mock-api run build",
+    "start": "concurrently \"npm:start:web\" \"npm:start:api\"",
+    "start:web": "npm --workspace apps/web run start",
+    "start:api": "npm --workspace services/mock-api run start",
+    "typecheck": "npm run typecheck:web && npm run typecheck:api",
+    "typecheck:web": "npm --workspace apps/web run typecheck",
+    "typecheck:api": "npm --workspace services/mock-api run typecheck",
+    "lint": "npm run typecheck",
+    "test": "npm --workspace apps/web run test && npm --workspace services/mock-api run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

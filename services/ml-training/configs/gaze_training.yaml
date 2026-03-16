@@ -1,0 +1,13 @@
+seed: 42
+image_size: 224
+batch_size: 32
+epochs: 25
+learning_rate: 0.0003
+num_workers: 4
+backbone: resnet18
+classes:
+  - on_screen
+  - away
+train_manifest: services/ml-training/data/gaze_train.csv
+val_manifest: services/ml-training/data/gaze_val.csv
+output_dir: services/ml-training/models/gaze

@@ -1,0 +1,7 @@
+base_model: yolo11n.pt
+dataset_yaml: services/ml-training/data/widerface_dataset.yaml
+img_size: 640
+epochs: 50
+batch: 16
+device: cpu
+output_dir: services/ml-training/models/multiface

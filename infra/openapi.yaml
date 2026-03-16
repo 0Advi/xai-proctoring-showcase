@@ -1,0 +1,175 @@
+openapi: 3.1.0
+info:
+  title: XAI Proctoring Showcase API
+  version: 0.1.0
+  description: Mock API contract for demo dashboards and appeal workflows.
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Service liveness
+      responses:
+        '200':
+          description: OK
+  /ready:
+    get:
+      summary: Service readiness
+      responses:
+        '200':
+          description: Ready
+  /api/summary:
+    get:
+      summary: Dashboard summary metrics
+      responses:
+        '200':
+          description: Summary response
+  /api/sessions:
+    get:
+      summary: List exam sessions
+      responses:
+        '200':
+          description: Session list
+  /api/proctoring/start:
+    post:
+      summary: Start a live proctoring session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [examTitle, studentName]
+              properties:
+                examTitle:
+                  type: string
+                studentName:
+                  type: string
+      responses:
+        '201':
+          description: Session created
+  /api/proctoring/{sessionId}/event:
+    post:
+      summary: Publish a tagged proctoring event to an active session
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, riskLevel, confidence, explanation]
+              properties:
+                type:
+                  type: string
+                  enum: [gaze_away, multiple_faces, phone_detected, head_turn]
+                riskLevel:
+                  type: string
+                  enum: [low, medium, high]
+                confidence:
+                  type: number
+                  minimum: 0
+                  maximum: 1
+                explanation:
+                  type: string
+                clipDataUrl:
+                  type: string
+                  description: Base64 data URL for the tagged snippet clip around the event timestamp.
+      responses:
+        '201':
+          description: Event created
+  /api/proctoring/{sessionId}/events:
+    get:
+      summary: List tagged events for a session
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Event list
+  /api/proctoring/{sessionId}/stop:
+    post:
+      summary: Stop an active proctoring session
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Session stopped
+  /api/events:
+    get:
+      summary: List flagged events
+      responses:
+        '200':
+          description: Event list
+  /api/appeals:
+    get:
+      summary: List appeals
+      responses:
+        '200':
+          description: Appeal list
+    post:
+      summary: Create appeal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [eventId, studentName, explanation]
+              properties:
+                eventId:
+                  type: string
+                studentName:
+                  type: string
+                explanation:
+                  type: string
+      responses:
+        '201':
+          description: Appeal created
+        '400':
+          description: Validation error
+  /api/appeals/{id}/review:
+    patch:
+      summary: Review appeal
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [accepted, rejected]
+      responses:
+        '200':
+          description: Appeal updated
+        '400':
+          description: Validation error
+        '404':
+          description: Not found
+  /api/admin/reset:
+    post:
+      summary: Reset in-memory demo data
+      responses:
+        '200':
+          description: Data reset
